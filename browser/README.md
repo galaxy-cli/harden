@@ -1,70 +1,74 @@
 # Privacy Through Being Average: A Rational Guide to Firefox
 
-Most modern browser hardening guides turn you into a digital outlier. By tweaking hundreds of hidden settings, installing dozens of niche extensions, and spoofing your user agent, you don't actually hide—you just create a highly specific, unique fingerprint that stands out like a neon sign. 
+Most browser hardening guides turn you into a digital outlier. By tweaking hundreds of hidden settings, installing dozens of niche extensions, and spoofing user agents, you don't actually hide—you create a rare, brittle fingerprint that stands out like a neon sign.
 
-True browser privacy isn't about building an impenetrable fortress; **it’s about blending seamlessly into the crowd.** This repository outlines a minimalist philosophy: minimizing your browser's uniqueness while maximizing actual privacy benefits by doing the bare amount necessary.
+True everyday browser privacy isn't about building an impenetrable fortress; **it’s about blending into a large crowd while blocking the worst trackers.** This guide outlines a minimalist approach: minimizing uniqueness while maximizing real-world privacy with minimal friction.
 
 ---
 
-## The Core Philosophy: "Blend In"
+## The Core Philosophy: Blend In
 
-When it comes to tracking, **uniqueness is your enemy.** If your browser looks exactly like millions of other stock installations, tracking scripts cannot reliably identify you across different websites. 
+When it comes to tracking, **uniqueness is your enemy.** If your browser looks like millions of other standard installations, tracking scripts have far fewer quirks to latch onto across websites.
 
-This guide focuses strictly on the "Big Three" pillars of rational privacy without breaking the web or turning your browser into a maintenance nightmare.
+Instead of fighting the web with endless tweaks, focus on three high-impact defaults that keep your setup normal, fast, and easy to maintain.
 
 ---
 
 ## The 3-Step Setup
 
-To achieve an optimal, average, yet highly private footprint, you only need to do three things:
-
-### 1. Stick to Stock Settings
-Leave your deep configuration alone. Avoid changing advanced `about:config` flags unless you absolutely know the trade-offs. The closer you stay to the baseline of standard users, the larger your crowd is.
+### 1. Avoid `about:config` Rabbit Holes
+Leave deep internal flags alone unless you understand their exact trade-offs. Modifying obscure preferences can create subtle timing differences, broken site features, and unique fingerprint signals—while leaving you with settings you have to troubleshoot after every update.
 
 ### 2. Enable Strict Enhanced Tracking Protection
-Firefox has built-in protections that do the heavy lifting for you without making you look unusual.
+Firefox’s built-in protections do most of the heavy lifting without turning your browser into an anomaly.
 1. Open Firefox **Settings**.
-2. Navigate to **Privacy & Security**.
+2. Go to **Privacy & Security**.
 3. Under *Enhanced Tracking Protection*, select **Strict**.
 
-*Why this works:* In Strict mode, Firefox automatically blocks known fingerprinters, isolates cookies to prevent cross-site tracking, and subtly masks common fingerprinting vectors (like spoofing CPU core counts or randomizing canvas data) under a standardized umbrella.
+*Why this works:* Strict mode blocks known third-party trackers, isolates cross-site cookies and storage via Total Cookie Protection, blocks known fingerprinting scripts, and applies baseline fingerprinting protections—all within a large, mainstream user pool.
 
 ### 3. Install uBlock Origin
-The absolute best defense against tracking is preventing tracking scripts from loading in the first place. If a tracker can't execute its code, it can't measure your fingerprint.
-* Install the official extension via [uBlock Origin](https://ublockorigin.com).
-* Keep it on its default filter lists. Adding dozens of custom lists can make your network request patterns unique and accidentally break websites.
+The cleanest defense against tracking is stopping tracking scripts from loading at all. If a script never executes, it cannot measure your browser.
+- Install the official extension from [uBlock Origin](https://ublockorigin.com).
+- Keep its default filter lists. Stacking dozens of niche filter lists creates distinctive network blocking patterns and increases site breakage.
 
 ---
 
 ## Cosmetic Customization & Bloat
 
-A common misconception is that changing your browser's visual interface alters your digital fingerprint. **It does not.** 
+A common misconception is that cleaning up Firefox’s interface changes your web fingerprint. **It does not.**
 
-External websites and tracking scripts cannot see your internal user interface, your theme choices, or your home screen layout. Feel free to strip away the clutter:
+Websites cannot see your toolbar layout, theme, or new-tab settings. Strip away whatever visual clutter you don't want:
 
-* ✅ **Safe to change:** Disabling Pocket, removing shortcuts, turning off home screen recommendations, and hiding the bookmarks bar.
-* ✅ **Safe to change:** Switching between Light, Dark, or colorful interface themes.
-* ❌ **Avoid changing:** The actual dimensions of your viewing window. Avoid using strange, non-standard window sizes when browsing sensitive sites, as JavaScript *can* read your viewable screen dimensions.
-
-Tailor the cosmetics to your liking to minimize visual bloat—your underlying privacy footprint remains safely average.
+- ✅ **Safe to change:** Disabling Pocket, removing Sponsored Shortcuts, turning off new-tab recommendations, and hiding the bookmarks bar.
+- ✅ **Safe to change:** Switching between Light, Dark, or custom color themes.
+- ⚠️ **Keep window sizing normal:** Websites *can* read your viewport dimensions (`innerWidth` and `innerHeight`) and display metrics via JavaScript. Using a maximized window or standard window sizes avoids standing out with unusual dimensions.
 
 ---
 
 ## What to Avoid
 
-To maintain your "average" status, avoid these common privacy traps:
-* **Extension Bloat:** Do not install multiple ad-blockers, privacy badges, or script-disablers. Each extension adds unique side-effects that scripts can detect. Stick to just uBlock Origin.
-* **Aggressive Fingerprint Resistance (`resistFingerprinting`):** While Mozilla's advanced `privacy.resistFingerprinting` flag is incredibly secure, it forces extreme behaviors (like letterboxing your window and locking your timezone to UTC). This can break major websites and immediately flags you as an extreme privacy user.
+- **Extension Bloat:** Do not stack multiple ad blockers, script blockers, or "anti-tracking" badges. Extensions leave measurable side effects in page behavior and network requests. Stick to uBlock Origin alone.
+- **Full `resistFingerprinting` (`privacy.resistFingerprinting`):** Unlike Strict Enhanced Tracking Protection, enabling full `resistFingerprinting` enforces aggressive countermeasures—such as letterboxing your viewport, locking your timezone to UTC, and spoofing hardware traits. While useful in high-risk contexts, it breaks many everyday sites and immediately marks your traffic as an extreme privacy outlier.
+
+---
+
+## Know Your Threat Model
+
+This setup is built for **everyday privacy**: stopping ad networks, data brokers, cross-site trackers, and routine browser fingerprinting without breaking modern websites.
+
+It is **not** designed for anonymity against targeted surveillance, network-level tracking (which still sees your IP address unless you use a VPN or Tor), or high-risk browsing. If your threat model requires strong anonymity or strict compartmentalization, use **Tor Browser** rather than trying to turn standard Firefox into something it isn't.
 
 ---
 
 ## Summary
 
-| Action | Impact on Privacy | Impact on Uniqueness |
+| Action | Privacy Benefit | Fingerprint Impact |
 | :--- | :--- | :--- |
-| **ETP Strict Mode** | 🟢 High Protection | 🟢 Blends in with standard Firefox pool |
-| **uBlock Origin (Default)** | 🟢 High Protection | 🟢 Standard network blocklists |
-| **Removing Home Screen Bloat** | ⚪ Neutral | ⚪ Completely hidden from websites |
-| **Dozens of Privacy Extensions**| 🔴 Unpredictable | 🔴 Makes your browser highly unique |
+| **Skip `about:config` Tweaks** | 🟢 Prevents breakage & drift | 🟢 Keeps behavior standard |
+| **ETP Strict Mode** | 🟢 High tracker & cookie isolation | 🟢 Common Firefox baseline |
+| **uBlock Origin (Default Lists)** | 🟢 Blocks trackers before execution | 🟢 Standard blocklist profile |
+| **Removing UI & Home Clutter** | ⚪ Visual/workflow only | ⚪ Invisible to websites |
+| **Multiple Privacy Extensions** | 🔴 Diminishing returns | 🔴 Creates distinctive quirks |
 
-By doing less, you achieve more. Stay stock, stay strict, block the trackers, and disappear into the average user base.
+Do less, break less, and disappear into the crowd.
